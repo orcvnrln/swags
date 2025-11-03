@@ -1,7 +1,7 @@
 /**
  * 🤖 AI SERVICE
  * AI-powered trade analysis və signal generation
- * OpenAI GPT-4 integration
+ * Supports OpenAI GPT-4 and Google Gemini
  */
 
 import { useTradingStore, AISignal, Candle } from '../state/store';
@@ -28,14 +28,35 @@ interface AIAnalysisResponse {
   reasoning: string;
 }
 
+type AIProvider = 'openai' | 'gemini';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // AI SERVICE
 // ─────────────────────────────────────────────────────────────────────────────
 
 class AIService {
-  private apiKey: string = import.meta.env.VITE_OPENAI_API_KEY || '';
-  private model: string = 'gpt-4-turbo-preview';
-  private baseUrl: string = 'https://api.openai.com/v1/chat/completions';
+  private provider: AIProvider;
+  private openAIKey: string;
+  private geminiKey: string;
+  private openAIBaseUrl: string = 'https://api.openai.com/v1/chat/completions';
+  private geminiBaseUrl: string = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent';
+  
+  constructor() {
+    // Get provider preference from environment or default to OpenAI
+    this.provider = (import.meta.env.VITE_AI_PROVIDER || 'openai') as AIProvider;
+    this.openAIKey = import.meta.env.VITE_OPENAI_API_KEY || '';
+    this.geminiKey = import.meta.env.VITE_GEMINI_API_KEY || '';
+    
+    console.log('[AI] Provider:', this.provider);
+  }
+  
+  /**
+   * Switch AI provider
+   */
+  setProvider(provider: AIProvider): void {
+    this.provider = provider;
+    console.log('[AI] Switched to provider:', provider);
+  }
 
   /**
    * Market analiz et və signal generate et
@@ -48,8 +69,8 @@ class AIService {
       // Prepare market context
       const marketContext = this.prepareMarketContext(request);
 
-      // Call OpenAI API
-      const response = await this.callOpenAI(marketContext, request.context);
+      // Call AI API based on provider
+      const response = await this.callAI(marketContext, request.context);
 
       // Parse response
       const analysis = this.parseAIResponse(response);
