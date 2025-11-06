@@ -153,8 +153,15 @@ const NewsDetailView = () => {
                     {/* Right Sidebar */}
                     <div className="lg:col-span-1 space-y-8 mt-8 lg:mt-0">
                         {/* AI Summary */}
-                        <motion.aside initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="bg-gray-900 rounded-lg border border-gray-800 p-6 sticky top-8">
-                            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Zap size={22} /> AI Summary</h2>
+                        <motion.aside
+                            initial={{ opacity: 0, x: 20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.3 }}
+                            role="complementary"
+                            aria-labelledby="ai-summary-heading"
+                            className="bg-gray-900 rounded-lg border border-gray-800 p-6 sticky top-8"
+                        >
+                            <h2 id="ai-summary-heading" className="text-xl font-bold mb-4 flex items-center gap-2"><Zap size={22} /> AI Summary</h2>
                             <p className="text-sm text-gray-300 mb-4">{news.aiSummary.summary}</p>
                             <div className="flex items-center justify-between mb-4">
                                 <span className="font-semibold">Market Impact Score:</span>

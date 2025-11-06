@@ -85,7 +85,7 @@ const mockInsights = [
   },
 ];
 
-const InsightCard = ({ insight, onDismiss }) => {
+const InsightCard = React.forwardRef(({ insight, onDismiss }, ref) => {
   const config = insightTypes[insight.type];
   const Icon = config.icon;
   
@@ -204,7 +204,9 @@ const InsightCard = ({ insight, onDismiss }) => {
       </div>
     </motion.div>
   );
-};
+});
+
+InsightCard.displayName = 'InsightCard';
 
 const AIInsightsPanel = () => {
   const [insights, setInsights] = useState(mockInsights);

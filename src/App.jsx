@@ -2,13 +2,12 @@ import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './store';
-import { ThemeProvider } from './contexts/ThemeContext';
-import Sidebar from '@/components/layout/Sidebar';
-import RouteDebugger from '@/components/debug/RouteDebugger';
-import RouteTracker from '@/components/debug/RouteTracker';
+import { ThemeProvider } from './context/ThemeContext';
+import MainLayout from '@/components/layout/MainLayout';
+// import RouteDebugger from '@/components/debug/RouteDebugger';
+// import RouteTracker from '@/components/debug/RouteTracker';
 import AIAssistant from '@/components/ai/AIAssistant';
 import VoiceAssistant from '@/components/ai/VoiceAssistant';
-import JarvisAICopilot from '@/components/ai/JarvisAICopilot';
 import { Toaster } from 'react-hot-toast';
 
 // Route-level code splitting
@@ -26,7 +25,7 @@ const CorrelationDashboardPage = lazy(() => import('@/pages/CorrelationDashboard
 const TradeJournalPage = lazy(() => import('@/pages/TradeJournalPage'));
 const DarkPoolPage = lazy(() => import('@/pages/DarkPoolPage'));
 const InstitutionalTradingBotProfile = lazy(() => import('@/pages/InstitutionalTradingBotProfile'));
-const InstitutionalTradingWorkspace = lazy(() => import('@/pages/InstitutionalTradingWorkspace'));
+const InstitutionalTradingWorkspace = lazy(() => import('@/pages/InstitutionalWorkspace'));
 const MarketsPage = lazy(() => import('@/pages/MarketsPage'));
 const BacktestingPage = lazy(() => import('@/pages/BacktestingPage'));
 const HeatmapPage = lazy(() => import('@/pages/HeatmapPage'));
@@ -38,6 +37,7 @@ const RiskAlertsDetailPage = lazy(() => import('@/pages/portfolio-analysis/RiskA
 const NewsDetailPage = lazy(() => import('@/pages/portfolio-analysis/NewsDetailPage'));
 const MarketScanner = lazy(() => import('@/pages/MarketScanner'));
 const InstitutionalBot = lazy(() => import('@/pages/InstitutionalBot'));
+const InstitutionalCockpit = lazy(() => import('@/pages/InstitutionalCockpit'));
 const AISuitePage = lazy(() => import('@/pages/AISuitePage'));
 const PaperTradingPage = lazy(() => import('@/pages/PaperTradingPage'));
 const DerivativesChartPage = lazy(() => import('@/pages/DerivativesChartPage'));
@@ -74,18 +74,10 @@ function App() {
   return (
     <Provider store={store}>
       <ThemeProvider>
-        <Router key={key}>
-          {process.env.NODE_ENV === 'development' && (
-            <>
-              <RouteDebugger />
-              <RouteTracker />
-            </>
-          )}
-          <div className="flex h-screen bg-primary-bg">
-            <Sidebar />
-            <main className="flex-1 overflow-y-auto lg:ml-64">
-              <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading...</div>}>
-                <Routes>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MainLayout>
+            <Suspense fallback={<div className="p-4 text-sm text-muted-foreground">Loading...</div>}>
+              <Routes>
                   {/* Initial route - redirects to dashboard */}
                   <Route path="/" element={<Navigate to="/dashboard" />} />
                   
@@ -126,6 +118,7 @@ function App() {
 
                   {/* Institutional Features */}
                   <Route path="/institutional-bot" element={<InstitutionalBot />} />
+                  <Route path="/institutional-cockpit" element={<InstitutionalCockpit />} />
                   <Route path="/workspace/institutional" element={<InstitutionalTradingWorkspace />} />
                   
                   {/* Tools & Settings */}
@@ -140,31 +133,32 @@ function App() {
                   <Route path="*" element={<Navigate to="/dashboard" />} />
                 </Routes>
               </Suspense>
-            </main>
-            <AIAssistant />
-            <VoiceAssistant />
-            <JarvisAICopilot />
-          </div>
-          <Toaster 
-            position="bottom-right"
-            toastOptions={{
-              duration: 4000,
-              style: {
-                background: '#1F2937',
-                color: '#F9FAFB',
-                border: '1px solid #374151',
-              },
-            }}
-            containerStyle={{
-              bottom: 24,
-              right: 24,
-              zIndex: 9999,
-            }}
-          />
-        </Router>
-      </ThemeProvider>
-    </Provider>
-  );
-}
+              
+              {/* AI Assistants positioned within layout */}
+              <AIAssistant />
+              <VoiceAssistant />
+            </MainLayout>
+            
+            <Toaster 
+              position="bottom-right"
+              toastOptions={{
+                duration: 4000,
+                style: {
+                  background: '#1F2937',
+                  color: '#F9FAFB',
+                  border: '1px solid #374151',
+                },
+              }}
+              containerStyle={{
+                bottom: 24,
+                right: 24,
+                zIndex: 9999,
+              }}
+            />
+          </Router>
+        </ThemeProvider>
+      </Provider>
+    );
+  }
 
 export default App;

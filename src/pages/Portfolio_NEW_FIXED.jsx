@@ -1,5 +1,5 @@
 import React from 'react';
-import EnhancedPortfolio from './EnhancedPortfolio_FIXED';
+import EnhancedPortfolio from './EnhancedPortfolio_FINAL';
 
 const Portfolio = () => {
   return <EnhancedPortfolio />;

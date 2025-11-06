@@ -1,15 +1,41 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { PlusCircle, Shield, XCircle, Zap } from 'lucide-react';
-
-const actions = [
-  { label: 'New Trade', icon: PlusCircle, color: 'accent' },
-  { label: 'Risk Check', icon: Shield, color: 'secondary' },
-  { label: 'AI Signals', icon: Zap, color: 'secondary' },
-  { label: 'Emergency Close All', icon: XCircle, color: 'negative' },
-];
+import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const QuickActions = ({ onNewMiniChart }) => {
+  const navigate = useNavigate();
+
+  const handleNewTrade = () => {
+    navigate('/portfolio');
+    toast.success('Opening Add Position...', { icon: '💼' });
+  };
+
+  const handleRiskCheck = () => {
+    navigate('/portfolio-analysis');
+    toast.success('Opening Risk Analysis...', { icon: '🛡️' });
+  };
+
+  const handleAISignals = () => {
+    navigate('/ai-copilot');
+    toast.success('Opening AI Signals...', { icon: '⚡' });
+  };
+
+  const handleCloseAll = () => {
+    const confirmed = window.confirm('⚠️ Bütün mövqeləri bağlamaq istədiyinizdən əminsiniz?');
+    if (confirmed) {
+      toast.success('All positions closing...', { icon: '🔴' });
+      // TODO: Implement close all logic
+    }
+  };
+
+  const actions = [
+    { label: 'New Trade', icon: PlusCircle, color: 'accent', onClick: handleNewTrade },
+    { label: 'Risk Check', icon: Shield, color: 'secondary', onClick: handleRiskCheck },
+    { label: 'AI Signals', icon: Zap, color: 'secondary', onClick: handleAISignals },
+    { label: 'Emergency Close All', icon: XCircle, color: 'negative', onClick: handleCloseAll },
+  ];
   const getButtonClass = (color) => {
     switch (color) {
       case 'accent':
@@ -33,6 +59,7 @@ const QuickActions = ({ onNewMiniChart }) => {
             {actions.map(action => (
                 <motion.button
                     key={action.label}
+                    onClick={action.onClick}
                     className={`flex items-center justify-center gap-2 border border-border-color rounded-lg font-bold transition-colors duration-200 text-sm py-3 px-4 ${getButtonClass(action.color)}`}
                     style={{ minHeight: '50px' }}
                     whileHover={{ scale: 1.05, y: -2 }}

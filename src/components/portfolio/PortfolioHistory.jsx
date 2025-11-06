@@ -99,7 +99,7 @@ const PortfolioHistory = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25 }}
-      className="bg-card-bg rounded-xl border border-border-color overflow-hidden"
+      className="bg-slate-800/40 backdrop-blur-sm border border-slate-800/30 rounded-2xl overflow-hidden shadow-xl"
     >
       {/* Header with tabs */}
       <div className="border-b border-border-color">
@@ -151,16 +151,16 @@ const PortfolioHistory = () => {
                       <stop offset="95%" stopColor={totalChange >= 0 ? "#16C784" : "#EA3943"} stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.3} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148, 163, 184, 0.1)" vertical={false} />
                   <XAxis 
                     dataKey="date" 
-                    stroke="#9CA3AF" 
-                    tick={{ fontSize: 11 }}
+                    stroke="#64748b" 
+                    tick={{ fill: '#94a3b8', fontSize: 12 }}
                     tickLine={false}
                   />
                   <YAxis 
-                    stroke="#9CA3AF" 
-                    tick={{ fontSize: 11 }}
+                    stroke="#64748b" 
+                    tick={{ fill: '#94a3b8', fontSize: 12 }}
                     tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
                     tickLine={false}
                   />
@@ -176,8 +176,8 @@ const PortfolioHistory = () => {
                   <Area 
                     type="monotone" 
                     dataKey="value" 
-                    stroke={totalChange >= 0 ? "#16C784" : "#EA3943"} 
-                    strokeWidth={2.5}
+                    stroke="#10b981" 
+                    strokeWidth={3}
                     fillOpacity={1} 
                     fill="url(#colorValue)" 
                   />

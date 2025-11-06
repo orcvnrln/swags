@@ -156,8 +156,8 @@ const MarketsPage = () => {
       toast.success(`Loading ${asset.displaySymbol || asset.symbol}...`, {
         duration: 2000,
       });
-      navigate('/workspace/institutional', {
-        state: { symbol: asset.symbol },
+      navigate('/institutional-cockpit', {
+        state: { symbol: asset.displaySymbol || asset.symbol },
       });
     } catch (error) {
       toast.error(`Failed to load ${asset.displaySymbol || asset.symbol}`);
@@ -168,11 +168,20 @@ const MarketsPage = () => {
     <div className="min-h-screen bg-primary-bg text-text-primary p-6">
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white">Markets</h1>
-          <p className="text-sm text-gray-400 mt-2">
-            Search, filter, and analyze global markets in real-time
-          </p>
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-white">Markets</h1>
+            <p className="text-sm text-gray-400 mt-2">
+              Search, filter, and analyze global markets in real-time
+            </p>
+          </div>
+          <button
+            onClick={() => navigate('/institutional-cockpit')}
+            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all flex items-center gap-2"
+          >
+            <Zap className="w-4 h-4" />
+            Open Institutional Cockpit
+          </button>
         </div>
 
         {/* Category Tabs */}

@@ -45,18 +45,18 @@
 }
 
 .theme-dark {
-  --primary-bg: #0A0E17;
-  --card-bg: #121825;
+  --primary-bg: #000000;            /* Deep Black - tam qara */
+  --card-bg: #0a0a0a;               /* Very dark gray for cards */
   --text-primary: #FFFFFF;
-  --text-secondary: #B4B9C5;        /* UPDATED: 4.6:1 contrast (was #9CA3AF 3.2:1) ✅ */
+  --text-secondary: #B4B9C5;        
   --text-on-card-primary: #FFFFFF;
-  --text-on-card-secondary: #B4B9C5;/* UPDATED: 4.6:1 contrast (was #9CA3AF 3.2:1) ✅ */
+  --text-on-card-secondary: #B4B9C5;
   --accent: #4C6EF5;
   --positive: #16C784;
   --negative: #EA3943;
-  --border-divider: #475569;        /* UPDATED: 3.2:1 contrast (was #374151 1.4:1) ✅ */
-  --border-on-card: #475569;        /* UPDATED: 3.2:1 contrast (was #374151 1.4:1) ✅ */
-  --border-color: #475569;          /* NEW: Unified border variable */
+  --border-divider: #1a1a1a;        /* Daha tünd border - less bright */
+  --border-on-card: #1a1a1a;        /* Daha tünd border - less bright */
+  --border-color: #1a1a1a;          /* Daha tünd border - less bright */
 }
 
 .theme-dark-pro {
